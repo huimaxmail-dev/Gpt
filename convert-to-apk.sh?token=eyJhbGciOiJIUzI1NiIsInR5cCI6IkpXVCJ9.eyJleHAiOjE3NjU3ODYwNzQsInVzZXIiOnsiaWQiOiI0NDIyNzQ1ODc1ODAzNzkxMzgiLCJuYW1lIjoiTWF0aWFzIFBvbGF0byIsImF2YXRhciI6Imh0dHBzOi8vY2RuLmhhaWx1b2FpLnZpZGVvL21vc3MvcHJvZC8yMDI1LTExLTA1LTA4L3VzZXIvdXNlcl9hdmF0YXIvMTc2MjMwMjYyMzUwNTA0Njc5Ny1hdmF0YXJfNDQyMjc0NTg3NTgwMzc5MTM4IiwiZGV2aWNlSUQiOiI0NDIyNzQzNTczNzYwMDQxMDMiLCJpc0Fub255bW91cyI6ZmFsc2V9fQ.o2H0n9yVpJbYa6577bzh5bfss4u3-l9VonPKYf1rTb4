@@ -1,0 +1,171 @@
+#!/bin/bash
+
+# GPTBOTS PWA to APK Converter Script
+# This script helps convert the PWA to an APK file
+
+echo "🚀 GPTBOTS PWA to APK Converter"
+echo "================================"
+
+# Check if we're in the right directory
+if [ ! -f "index.html" ]; then
+    echo "❌ Error: Please run this script from the gptbots-pwa directory"
+    exit 1
+fi
+
+# Start local server
+echo "📡 Starting local server..."
+python3 -m http.server 8000 &
+SERVER_PID=$!
+
+# Wait for server to start
+sleep 3
+
+# Create a simple APK conversion guide
+cat > CONVERSION_GUIDE.md << 'EOF'
+# 📱 Conversión PWA a APK - Guía Rápida
+
+## Método 1: PWA Builder (Más Fácil)
+
+### Pasos:
+1. **Abre tu navegador** y ve a: https://www.pwabuilder.com/
+2. **Pega la URL** de tu aplicación PWA: `http://localhost:8000`
+3. **Haz clic** en "Start" o "Start Packaging"
+4. **Espera** a que analice tu aplicación
+5. **Haz clic** en "Download Package" 
+6. **Descomprime** el archivo descargado
+7. **Instala el APK** en tu Android
+
+### Requisitos:
+- ✅ Aplicación ejecutándose en `http://localhost:8000`
+- ✅ Navegador web
+- ✅ Android device para instalar APK
+
+## Método 2: Capacitor (Para Desarrolladores)
+
+### Instalar Capacitor:
+```bash
+npm install -g @capacitor/cli
+npm install @capacitor/core @capacitor/cli @capacitor/android
+```
+
+### Inicializar Proyecto:
+```bash
+npx cap init GPTBOTS "com.gptbots.control" --web-dir=.
+```
+
+### Agregar Android:
+```bash
+npx cap add android
+npx cap copy
+npx cap open android
+```
+
+### Compilar APK:
+1. **Abre Android Studio** 
+2. **Abre el proyecto** android/
+3. **Ve a Build > Build Bundle(s) / APK(s) > Build APK(s)**
+4. **Espera** a que termine la compilación
+5. **Encuentra el APK** en `app/build/outputs/apk/debug/`
+
+## Método 3: Bubblewrap (Recomendado por Google)
+
+### Instalar Bubblewrap:
+```bash
+npm install -g @bubblewrap/cli
+```
+
+### Configurar:
+```bash
+bubblewrap init --manifest http://localhost:8000/manifest.json --name "GPTBOTS Control Panel"
+```
+
+### Compilar:
+```bash
+bubblewrap build
+```
+
+## ⚡ Script Automatizado
+
+Si tienes Node.js instalado, puedes usar este comando:
+
+```bash
+# Instalar dependencias
+npm install -g @capacitor/cli
+
+# Inicializar Capacitor
+npx cap init GPTBOTS "com.gptbots.control" --web-dir=.
+
+# Agregar Android
+npx cap add android
+
+# Copiar archivos web
+npx cap copy
+
+# Abrir Android Studio (donde puedes compilar el APK)
+npx cap open android
+```
+
+## 🔧 Instalación del APK
+
+Una vez que tengas el APK:
+
+1. **Habilita "Fuentes desconocidas"** en tu Android:
+   - Ve a Configuración > Seguridad > Fuentes desconocidas
+   - O Configuración > Aplicaciones > Acceso especial > Instalar apps desconocidas
+
+2. **Transfiere el APK** a tu dispositivo:
+   - Via USB
+   - Via Google Drive
+   - Via email
+   - O descarga directamente
+
+3. **Instala el APK**:
+   - Toca el archivo APK
+   - Confirma la instalación
+   - ¡Listo!
+
+## 🆘 Solución de Problemas
+
+### "Aplicación no instalada"
+- ✅ Verifica que el APK sea compatible con tu Android
+- ✅ Asegúrate de tener espacio suficiente
+- ✅ Revisa permisos de instalación
+
+### "Error de compilación"
+- ✅ Verifica que Node.js esté instalado
+- ✅ Confirma que todas las dependencias estén instaladas
+- ✅ Revisa la versión de Capacitor
+
+### PWA Builder no reconoce la app
+- ✅ Confirma que la PWA esté corriendo en localhost:8000
+- ✅ Verifica que el manifest.json sea accesible
+- ✅ Asegúrate de que el service worker esté funcionando
+
+## 📱 Testing
+
+Una vez instalado:
+1. **Abre la app** en tu dispositivo
+2. **Configura las credenciales** API
+3. **Prueba todas las funcionalidades**
+4. **Verifica que funcione offline** (desactiva WiFi)
+
+## 🎯 Notas Importantes
+
+- El APK incluirá toda la funcionalidad PWA
+- Se actualizará automáticamente desde el servidor
+- Funciona igual que una app nativa
+- Conserva todos los datos locales
+
+EOF
+
+echo "📖 Creado: CONVERSION_GUIDE.md"
+echo ""
+echo "🌐 Tu servidor PWA está corriendo en: http://localhost:8000"
+echo "📋 Lee el archivo CONVERSION_GUIDE.md para instrucciones detalladas"
+echo ""
+echo "🔧 Para convertir a APK, ve a: https://www.pwabuilder.com/"
+echo "📱 URL de tu PWA: http://localhost:8000"
+echo ""
+echo "⏹️  Para detener el servidor: kill $SERVER_PID"
+echo ""
+echo "✅ ¡PWA lista para instalar en Android!"
